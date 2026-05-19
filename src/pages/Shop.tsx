@@ -3,6 +3,7 @@ import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../constants';
 import { motion } from 'motion/react';
 import { ShoppingBag, SlidersHorizontal, Grid2X2, List } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 export default function Shop() {
   const { addToCart } = useShop();
@@ -15,6 +16,10 @@ export default function Shop() {
 
   return (
     <div className="pt-24 min-h-screen bg-slate-50">
+      <Helmet>
+        <title>Shop All Collection | Azhagar Prints</title>
+        <meta name="description" content="Browse our full collection of premium custom t-shirts, hoodies, and streetwear. Quality you can feel." />
+      </Helmet>
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-8">
           <div>
@@ -66,7 +71,7 @@ export default function Shop() {
                 <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest mb-1 block">{product.category}</span>
                 <h3 className="font-bold text-sm text-slate-900 mb-4">{product.name}</h3>
                 <div className="flex justify-between items-center pt-4 border-t border-slate-50">
-                  <span className="font-bold text-slate-900">${product.price}</span>
+                  <span className="font-bold text-slate-900">₹{product.price}</span>
                   <div className="flex -space-x-1">
                     <div className="w-3 h-3 rounded-full bg-slate-900 border border-white"></div>
                     <div className="w-3 h-3 rounded-full bg-slate-200 border border-white"></div>

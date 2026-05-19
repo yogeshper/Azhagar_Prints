@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Helpers
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(data) { return isSignedIn() && data.authorId == request.auth.uid; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    
+    // Blog Posts Validation
+    function isValidBlogPost(data) {
+      return data.keys().hasAll(['title', 'content', 'author', 'authorId', 'createdAt', 'image', 'excerpt', 'date'])
+        && data.keys().size() == 8
+        && data.title is string && data.title.size() <= 200
+        && data.content is string && data.content.size() <= 10000
+        && data.author is string && data.author.size() <= 100
+        && data.authorId == request.auth.uid
+        && (data.createdAt == request.time || data.createdAt is string); // Allow string if manually set for simple date
+    }
+
+    match /blogPosts/{postId} {
+      allow read: if true; // Publicly readable
+      allow create: if isSignedIn() && isValidBlogPost(request.resource.data);
+      allow update: if isOwner(resource.data) 
+        && isValidBlogPost(request.resource.data)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(resource.data);
+    }
+  }
+}

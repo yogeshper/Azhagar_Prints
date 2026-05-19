@@ -1,5 +1,5 @@
 import { useShop } from '../context/ShopContext';
-import { Trash2, Plus, Minus, ArrowRight, Truck, Package } from 'lucide-react';
+import { Trash2, Plus, Minus, ArrowRight, Truck, Package, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 
@@ -67,7 +67,7 @@ export default function Cart() {
                         <Plus size={14} />
                       </button>
                     </div>
-                    <span className="font-bold text-lg">${(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-bold text-lg">₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 </div>
               </motion.div>
@@ -82,7 +82,7 @@ export default function Cart() {
               <div className="space-y-4 mb-8">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span className="font-medium">${cartTotal.toFixed(2)}</span>
+                  <span className="font-medium">₹{cartTotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>Shipping</span>
@@ -94,7 +94,7 @@ export default function Cart() {
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex justify-between items-baseline">
                   <span className="text-xl font-bold">TOTAL</span>
-                  <span className="text-3xl font-bold text-orange-600">${cartTotal.toFixed(2)}</span>
+                  <span className="text-3xl font-bold text-blue-600">₹{cartTotal.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -105,7 +105,7 @@ export default function Cart() {
               <div className="mt-8 space-y-4 pt-8 border-t border-gray-100">
                  <div className="flex items-center gap-3 text-sm text-gray-500">
                     <Truck size={18} />
-                    <span>Free shipping on orders over $50</span>
+                    <span>Free shipping on orders over ₹4000</span>
                  </div>
                  <div className="flex items-center gap-3 text-sm text-gray-500">
                     <Package size={18} />

@@ -3,12 +3,17 @@ import { ArrowRight, Star, ShoppingBag, Package, Truck, ShieldCheck } from 'luci
 import { Link } from 'react-router-dom';
 import { PRODUCTS } from '../constants';
 import { useShop } from '../context/ShopContext';
+import { Helmet } from 'react-helmet-async';
 
 export default function Home() {
   const { addToCart } = useShop();
 
   return (
     <div className="pt-16 bg-slate-50 min-h-screen">
+      <Helmet>
+        <title>Home | Azhagar Prints - High-Density Custom T-Shirts</title>
+        <meta name="description" content="Azhagar Prints offers premium custom t-shirts and apparel with geometric precision. Summer '24 drop available now." />
+      </Helmet>
       {/* Hero Section */}
       <section className="p-6">
         <div className="relative rounded-2xl bg-slate-900 overflow-hidden min-h-[500px] flex items-center justify-between p-8 md:p-12 text-white">
@@ -97,7 +102,7 @@ export default function Home() {
                   </div>
                   <p className="text-[10px] text-slate-500 mb-4 uppercase tracking-widest">{product.category}</p>
                   <div className="mt-auto flex justify-between items-center">
-                    <span className="font-bold text-sm">${product.price}</span>
+                    <span className="font-bold text-sm">₹{product.price}</span>
                     <button 
                       onClick={() => addToCart(product)}
                       className="p-2.5 bg-slate-50 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
@@ -170,6 +175,36 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* Reviews Section */}
+      <section className="px-6 py-12">
+        <div className="text-center mb-12">
+          <span className="uppercase text-[10px] tracking-[0.4em] font-bold text-blue-600 mb-2 block">Voices of Visionaries</span>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">Geometric Feedback</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { name: 'Arjun R.', role: 'Creative Director', content: 'The print density is unlike anything I—ve seen in India. Pure precision.' },
+            { name: 'Sita M.', role: 'Apparel Enthusiast', content: 'The architectural balance of their designs makes every piece feel like a wearable statement.' },
+            { name: 'Vikram S.', role: 'Founder, TechStudio', content: 'Azhagar Prints delivers on their promise of quality. The fabric holds its shape perfectly.' }
+          ].map((review, i) => (
+            <motion.div 
+              key={i} 
+              whileHover={{ y: -5 }}
+              className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm"
+            >
+              <div className="flex gap-1 mb-6 text-blue-600">
+                {[...Array(5)].map((_, j) => <Star key={j} size={12} fill="currentColor" />)}
+              </div>
+              <p className="text-slate-600 mb-8 italic text-sm leading-relaxed tracking-tight">"{review.content}"</p>
+              <div>
+                <p className="font-bold text-slate-900 text-sm">{review.name}</p>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{review.role}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
       {/* Trust Badges */}
       <section className="px-6 pb-12">

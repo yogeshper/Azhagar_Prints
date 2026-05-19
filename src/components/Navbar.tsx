@@ -21,7 +21,8 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/shop" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Shop</Link>
             <Link to="/custom" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Collections</Link>
-            <Link to="/blog" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Blog</Link>
+            <Link to="/blog" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Journal</Link>
+            <Link to="/track" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Track Order</Link>
           </div>
 
           <div className="flex items-center space-x-4">

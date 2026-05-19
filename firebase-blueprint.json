@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "blogPosts": {
+      "title": "Blog Post",
+      "description": "A published design journal entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Post title" },
+        "content": { "type": "string", "description": "Main body of the post" },
+        "excerpt": { "type": "string", "description": "Short summary" },
+        "author": { "type": "string", "description": "Author name" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "date": { "type": "string", "description": "Formatted date" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "image": { "type": "string", "description": "Cover image URL" }
+      },
+      "required": ["title", "content", "author", "authorId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/blogPosts/{postId}": {
+      "schema": "blogPosts",
+      "description": "Collection of community and official blog posts"
+    }
+  }
+}
